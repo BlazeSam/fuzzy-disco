@@ -1,0 +1,60 @@
+---
+title: "STAT348 Winter 2026 - Assignment 1 - Question 2"
+author: "Your name - Your student ID"
+date: "13/02/2026"
+output: pdf_document
+---
+
+**Question 2:** (22 points) Consider $U = \{1,2,3,4\}$. Suppose $Y_1 = 3, Y_2 = 7, Y_3 = 12, Y_4 = 8$, and suppose that the samples are drawn with the following probabilities
+
+|     $S$     | $P(S = s)$ |
+|:-----------:|:----------:|
+| $\{1,3,4\}$ |   $1/4$    |
+| $\{2,3,4\}$ |   $1/12$   |
+|  $\{2,3\}$  |   $1/4$    |
+|  $\{1,4\}$  |   $1/3$    |
+|  $\{1,2\}$  |   $1/12$   |
+
+Other possible subsets have probability 0 of being drawn.
+
+a.  
+
+    (4) Add to the above table the values of selection variables
+
+|     $S$     | $Z_1$ | $Z_2$ | $Z_3$ | $Z_4$ | $P(S = s)$ |
+|:-----------:|:-----:|:-----:|:-----:|:-----:|:----------:|
+| $\{1,3,4\}$ |   1   |   0   |   1   |   1   |   $1/4$    |
+| $\{2,3,4\}$ |   0   |   1   |   1   |   1   |   $1/12$   |
+|  $\{2,3\}$  |   0   |   1   |   1   |   0   |   $1/4$    |
+|  $\{1,4\}$  |   1   |   0   |   0   |   1   |   $1/3$    |
+|  $\{1,2\}$  |   1   |   1   |   0   |   0   |   $1/12$   |
+
+b.  
+
+    (4) Calculate the probabilities $P(Z_i = 1)$ for each $i = 1, 2, 3, 4$. Show your work.
+
+    **Your solution here**
+
+c.  
+
+    (2) What is the expected sample size in this case?
+
+    **Your solution here**
+
+d.  
+
+    (5) For each of the possible values $s$ of $S$ above, calculate the sample mean. Show your work.
+
+    **Your solution here**
+
+e.  
+
+    (5) For each of the possible values $s$ of $S$ above, calculate the Horvitz-Thompson estimator of the population total, i.e., $\hat{T}_{HT}$. Show your work.
+
+    **Your solution here**
+
+f.  
+
+    (2) For each of the possible values $s$ of $S$ above, calculate the Horvitz-Thompson estimator of the population mean, i.e., $\hat{\bar{Y}}_{HT}$. Show your work.
+
+    **Your solution here**

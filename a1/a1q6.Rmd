@@ -1,0 +1,65 @@
+---
+title: "STAT348 Winter 2026 - Assignment 1 - Question 6"
+author: "Your name - Your student ID"
+date: "13/02/2026"
+output: pdf_document
+---
+
+**Question 6:** (26 points) The data file `baseball.csv` (posted on Canvas) contains statistics on 797 baseball players from the rosters of all major league teams in November, 2004. To write your answers, change `eval=TRUE` to all code chunks.
+
+To load the data
+
+```{r, eval=FALSE}
+#Step 1: set your session directory
+
+#Step 2: import the full dataset 
+baseball <- read.csv("baseball.csv", sep = ",", header=TRUE)
+```
+
+Suppose this is our population. 
+
+a. (2) Take an SRS of 150 players from the above population with all their information. *Hint*: function `sample(1:N, size, replace=FALSE)` in R randomly chooses select a subset of distinct indexes (without replacement) among $1, 2, ..., N$ such that the subset has sample size `size`. 
+
+```{r, eval=FALSE}
+#Step 3: set the random generator sequence with your student ID
+set.seed(YOUR_STUDENT_ID) 
+#This helps you get the same sample each time you run the code for replicability. 
+#If you do not set the seed, you will get different samples each time and your results below will change
+
+#Step 4: generate an SRS to obtain a sample index set
+samp <- sample(YOUR_SOLUTION_HERE, YOUR_SOLUTION_HERE, replace = FALSE)
+
+#Step 5: create a new data set by taking the chosen 150 rows (corresponding to the selected 150 playes) from the original data set  
+my_sample <- baseball[samp,]
+```
+
+Note that, in reality we do not have information of the population and we only work with the sample, i.e., the object called `my_sample` in this case. 
+
+b. (4) Create a column in the `my_sample` called `logsal`, so that it is equal to the log of the salary using function `log()` in R. Construct a histogram of the variables `salary` and `logsal` from your SRS data `my_sample`. Does the distribution of `salary` appear approximately normal? What about `logsal`? *Hint*: In R, use the dollar sign to refer to a column in the dataset, e.g., `my_sample$salary`. To construct histogram of a vector `x`, use the function `hist(x)`. 
+
+**Your solution here**
+
+c. (4) Use R (without the `survey` package), estimate the population mean of the variable logsal, and give a 95\% CI.
+
+**Your solution here**
+
+d. (4) Use the `survey` package to obtain the estimate, standard deviation, and 95\% CIs of the population mean of `logsal` using your sample, i.e., from `my_sample`. Compare with your answer in part c.
+
+**Your solution here**
+
+e. (4) Consider the variable `pitcher` (1 if the player is a pitcher, 0 otherwise). Use R (without the `survey` package), estimate the proportion of players in the population who are pitchers, and give a 95\% CI.
+
+**Your solution here**
+
+f. (4) Use the `survey` package to obtain the estimate, standard deviation, and 95\% CIs of the population proportion of pitchers using your sample, i.e., from `my_sample`. Compare with your answer in part e.
+
+**Your solution here**
+
+g. (4) Since you have the full data file for the population, you can find the true mean and true proportion of the population. Do your CIs in parts c. and e. contain the true population values?
+
+**Your solution here**
+
+
+
+
+

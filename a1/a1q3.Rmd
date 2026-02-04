@@ -1,0 +1,167 @@
+---
+title: "STAT348 Winter 2026 - Assignment 1 - Question 3"
+author: "Your name - Your student ID"
+date: "13/02/2026"
+output: pdf_document
+---
+
+**Question 3:** (33 points) Consider **Poisson sampling** of that independently assigns each unit $n/N$ chance of being selected. Here $N$ is the number of units in the population. 
+
+a. (3) Derive the probability that the obtained sample has $m$ units.
+
+**Your solution here**
+
+b. (3) Derive the variance of the Horvitz-Thompson estimator $\hat{T}_{HT}$ for the population total. *Hint:* If $Z_i$ and $Z_j$ are two independent random variables, then $Cov(Z_i, Z_j) = 0$.
+
+**Your solution here**
+
+c. (3) Suggest an estimator for the variance of $\hat{T}_{HT}$ under Poisson sampling. *Hint:* use an HT estimator for the variance itself!
+
+**Your solution here**
+
+d. (2) In R, function `rbinom(1,1,prob)` returns the result of biased coin toss with probability of obtaining 1 (head) is `prob`. Complete the code below to create a function that takes in the number of units in the population `N`, the expected sample size `n`, and outputs a sample obtained by Poisson sampling. When writing your answer, use `eval=TRUE`.
+
+```{r, eval=FALSE}
+ps_func <- function(n, N) { #this create a function named ps_func with two inputs n and N
+  
+  samp <- c() #empty result holder for the result of my sampling method 
+  
+  for (i in 1:N) { #this creates a loop iterating i from 1 to N
+    
+    if (YOUR_SOLUTION_HERE == 1) { #if this is true, then do the commands below (in between the {} brackets). 
+      
+      samp <- c(samp, i) #add unit i into the sample
+    
+    }
+    
+  }
+  
+  samp #return the sample
+}
+```
+
+e. (7) Use simulations to double check the formula in part a. 
+
+    i. (2) Using the function created in part d, complete the following code to create a function that takes in the expected sample size `n`, the population size `N`, the number of simulations `nsim`, the number `m`, and outputs the probability that the sample size obtained is `m`. When writing your answer, use `eval=TRUE`.
+
+    ```{r, eval=FALSE}
+ps_prob_simulation <- function(n, N, m, nsim=1000) { 
+  
+  cnt <- 0 #start to count the number of times that we obtain a sample of size m
+  
+  for (j in 1:nsim) { #repeat the sample selection process nsim times
+    samp <- YOUR_SOLUTION_HERE #use Poisson sampling to obtain a sample index set. 
+    
+    if (length(samp) == m) { #if the size of the sample set is equal to m
+      cnt <- cnt + 1
+    }
+  }
+  
+  #return the frequentcy that the obtained sample has size m
+  cnt/nsim
+}
+    ```
+
+    ii. (2) Using the function created in part e.i. to estimate the probability that the obtained sample has $5$ units, under a Poisson sampling scheme with $n = 3$ and $N = 6$, setting `nsim = 1000`. When writing your answer, use `eval=TRUE`.
+    
+    ```{r, eval=FALSE}
+YOUR_SOLUTION_HERE
+    ```
+
+    
+    iii. (2) Use the formula you derived in part a, calculate the probability that the obtained sample has $5$ units, under a Poisson sampling scheme with $n = 3$ and $N = 6$. Compare with the answer in part ii to see if they match. *Hint*: function `choose(n,k)` in R returns the combination $n$ choose $k$, i.e., $\left(\begin{array}{c}n\\k \end{array}\right)$. When writing your answer, use `eval=TRUE`. 
+    
+    ```{r, eval=FALSE}
+YOUR_SOLUTION_HERE
+    ```
+
+    iv. (1) Try increasing the number of simulations in part e.ii. to see how the number changes, and if the number becomes closer to what you have in part e.iii. When writing your answer, use `eval=TRUE`. 
+    
+    ```{r, eval=FALSE}
+YOUR_SOLUTION_HERE
+    ```
+
+f. (9) Use simulations to double check the formula in part b. 
+
+    i. (2) Using the function created in part d, complete the following code to create a function that takes in the expected sample size `n`, the vector of responses in the population `y`, and outputs the HT estimator for the population total. When writing your answer, use `eval=TRUE`.
+    
+    ```{r, eval=FALSE}
+ps_HT_total <- function(n, y) {
+  
+  N <- length(y) #extract the population size from the vector of responses 
+  
+  samp <- YOUR_SOLUTION_HERE #use Poisson sampling to obtain a sample index set.
+  
+  tot <- sum(y[samp])*YOUR_SOLUTION_HERE #the HT estimator for population total
+  #here y[samp] select the responses from the y vector corresponding to the sample index set samp.
+  
+  #return the result
+  tot
+}
+    ```
+    
+    ii. (2) Using the functions created in part d and f.i., complete the following code to create a function that takes in the expected sample size `n`, the vector of responses in the population `y`, the number of simulations `nsim`, and outputs the variance of the HT estimator for the population total. When writing your answer, use `eval=TRUE`.
+
+    ```{r, eval=FALSE}
+ps_var_simulation <- function(n, y, nsim=1000) { 
+  
+  res <- c() #empty result holder for the values of HT estimator for each sampling replication
+  
+  for (j in 1:nsim) { #repeat the sample selection process nsim times
+    
+    tot <- YOUR_SOLUTION_HERE #use Poisson sampling to obtain an estimate of the population total
+    
+    res <- c(res, YOUR_SOLUTION_HERE) #add the estimate into our result holder
+    
+  }
+  
+  #return the variance of the different HT estimates over a large repetition of Poisson sampling
+  var(res)
+}
+    ```
+
+    iii. (2) Using the function created in part f.ii. to estimate the variance of the HT estimator $\hat{T}_{HT}$, given the responses in the population `y` below, and $n = 5$. Set `nsim = 1000`.
+    
+    ```{r, eval=FALSE}
+y <- c(3, 6, 1, 10, 30, 7)
+YOUR_SOLUTION_HERE
+    ```
+
+    
+    iv. (2) Use the formula you derived in part b, calculate the variance of the HT estimator $\hat{T}_{HT}$ under Poisson sampling, given the responses in the population `y` above and $n = 5$. Compare with the answer in part iii to see if they match. *Hint*: function `sum(x)` in R returns the sum of the elements of vector `x` and function `x^2` returns a vector the comprises the square of elements of vector `x`. When writing your answer, use `eval=TRUE`. 
+    
+    ```{r, eval=FALSE}
+YOUR_SOLUTION_HERE
+    ```
+
+    v. (1) Try increasing the number of simulations in part f.iii. to see how the number changes, and if the number becomes closer to what you have in part f.iv. When writing your answer, use `eval=TRUE`. 
+    
+    ```{r, eval=FALSE}
+YOUR_SOLUTION_HERE
+    ```
+
+g. (6) Double check the formula in part c using package `survey`.
+
+    i. (1) Complete the code below to create a dataset of two columns, the first column is the response `y` (as defined in section f.iii) and the second column is the selection probability `prob` under Poisson sampling. Suppose we choose $n = 7$ and $N = 10$ for this Poisson Sampling. *Hint*: use function `rep(x,n)` to replicate value `x` for `n` times. For example, `rep(3,5)` will return the vector `c(3,3,3,3,3)`. When writing your answer, use `eval=TRUE`. 
+
+    ```{r, eval=FALSE}
+prob <- YOUR_SOLUTION_HERE #vector of selection probability
+    
+my_sample <- cbind.data.frame(y = y, prob = prob) #create a data frame of two columns, y and prob
+    ```
+    
+    ii. (3) Use your formula in part c. to calculate the estimated variance and standard deviation of the HT estimator $\hat{T}_{HT}$ for the population total. When writing your answer, use `eval=TRUE`.
+    
+    **Your solution here**
+    
+    iii. (2) Complete the code below to use package `survey` to estimate the population total. Check if your standard error in part g.ii. is the same with the output of the package. When writing your answer, use `eval=TRUE`.
+    
+    ```{r, eval=FALSE}
+library(survey) #load the package
+design.poisson <- svydesign(id = ~1, prob = ~prob, 
+                            pps = poisson_sampling(my_sample$prob), 
+                            data = my_sample) #specifying poisson sampling design
+
+YOUR_SOLUTION_HERE #obtain the estimates of population total
+    ```
+    

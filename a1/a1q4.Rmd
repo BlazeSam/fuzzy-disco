@@ -1,0 +1,43 @@
+---
+title: "STAT348 Winter 2026 - Assignment 1 - Question 4"
+author: "Your name - Your student ID"
+date: "13/02/2026"
+output: pdf_document
+---
+
+**Question 4:** (14 points) A university has 807 faculty members. For each faculty member, the number of refereed publications was recorded. This number is not directly available on the database, so requires the investigator to examine each record separately. A frequency table for number of refereed publications is given below for an SRS of 50 faculty members.
+
+| Number of refereed publications | Number of faculty members |
+|:-----:|:-----:|
+| 0 | 28 |
+| 1 | 4 |
+| 2 | 3 |
+| 3 | 4 |
+| 4 | 4 |
+| 5 | 2 |
+| 6 | 1 |
+| 7 | 0 |
+| 8 | 2 |
+| 9 | 1 |
+| 10 | 1 |
+
+a. (2) Plot the data using a histogram. Is the plot right-skewed or left-skewed? *Hint:* The frequency table represent that there are 28 faculty members with 0 publications, 4 members with 1 publication, and so on. So the vector of number of publications for each unit in our sample contains 28 zeros, 4 ones, and so on. You can use function `rep(x,n)` to create a vector that repeat value `x` `n` times. For example, `rep(3,5)` outputs `c(3,3,3,3,3)`. You can use `hist(x)` in R to create a histogram of a vector `x`.  
+
+    **Your solution here**
+    
+b. (2) Estimate the mean number of publications per faculty member.
+
+    **Your solution here**
+    
+c. (3) Estimate the variance of your mean estimate above. Calculate the standard error.
+
+    **Your solution here**
+    
+d. (2) Do you think that the HT estimator for the mean from (b) will be approximately normally distributed? Why or why not?
+
+    **Your solution here**
+    
+e. (5) Estimate the proportion of faculty members with no publications and give a 95\% CI.
+
+    **Your solution here**
+

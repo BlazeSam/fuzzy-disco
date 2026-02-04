@@ -1,0 +1,11 @@
+---
+title: "STAT348 Winter 2026 - Assignment 1 - Question 5"
+author: "Your name - Your student ID"
+date: "13/02/2026"
+output: pdf_document
+---
+
+**Question 5:** (5 points) The percentage of patients overdue for a vaccination is often of interest for a medical clinic. Cullen (1994) took a sample of the 580 children served by an Auckland family practice to estimate the proportion of interest. What sample size in an SRS (without replacement) would be necessary to estimate the proportion with 95\% confidence and margin of error 0.10? *Hint:* To obtain a conservative sample size, consider the maximum possible value of $s_U^2$. 
+
+**Your solution here**
+
